@@ -1,0 +1,37 @@
+<svg width="265" height="192" viewBox="0 0 265 192" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_di_157_2)">
+<use xlink:href="#stroke0_157_2" fill="url(#paint0_linear_157_2)"/>
+<mask id="stroke1_157_2" fill="white">
+<use xlink:href="#stroke0_157_2"/>
+</mask>
+<path d="M128 16C82.2321 16 44.6466 24.1824 26.9465 28.8444C20.7667 30.4721 17.3422 36.8318 19.0526 42.9893L51.9314 161.353C54.3359 170.009 62.2176 176 71.2017 176H177.585C186.193 176 193.836 170.491 196.558 162.325L236.205 43.3842C238.301 37.0969 234.904 30.3729 228.492 28.6971C210.567 24.0123 173.29 16 128 16Z" stroke-width="4" stroke="url(#paint1_linear_157_2)" mask="url(#stroke1_157_2)"/>
+</g>
+<defs>
+<filter id="filter0_di_157_2" x="-9.38672" y="-12" width="274.21" height="216" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="14"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.980392 0 0 0 0 0.956863 0 0 0 0 0.909804 0 0 0 0.603922 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_157_2"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_157_2" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="5"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.313726 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_157_2"/>
+</filter>
+<linearGradient id="paint0_linear_157_2" x1="33.1757" y1="40.639" x2="91.1068" y2="175.811" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FAF4E8" stop-opacity="0.560784"/>
+<stop offset="0.48" stop-color="#EABAC5" stop-opacity="0.647059"/>
+<stop offset="1" stop-color="#F5E9C9" stop-opacity="0.898039"/>
+</linearGradient>
+<linearGradient id="paint1_linear_157_2" x1="33.1757" y1="40.639" x2="91.1068" y2="175.811" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.42" stop-color="white" stop-opacity="0.690196"/>
+<stop offset="1" stop-color="#F5E9C9"/>
+</linearGradient>
+<path id="stroke0_157_2" d="M19.0526 42.9893C17.3422 36.8318 20.7667 30.4721 26.9465 28.8444C44.6466 24.1824 82.2321 16 128 16C173.29 16 210.567 24.0123 228.492 28.6971C234.904 30.3729 238.301 37.0969 236.205 43.3842L196.558 162.325C193.836 170.491 186.193 176 177.585 176H71.2017C62.2176 176 54.3359 170.009 51.9314 161.353L19.0526 42.9893Z"/>
+</defs>
+</svg>

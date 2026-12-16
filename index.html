@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#dfbfdc" />
+    <title>Аркан — чай, предназначенный тебе</title>
+    <link rel="icon" href="assets/logo.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/prata-cyrillic-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="assets/cup.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="collection.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#" aria-label="Аркан — главная"
+        ><img src="assets/logo.png" alt="Аркан"
+      /></a>
+      <nav>
+        <button data-open="catalog">Коллекция</button><button data-open="about">О чайной</button>
+      </nav>
+      <button class="basket" data-open="cart">Корзина <span>(0)</span></button>
+    </header>
+    <main id="story">
+      <section class="scene">
+        <div class="sky" aria-hidden="true">
+          <img src="assets/sky-line.svg" alt="" />
+          <div class="lights"></div>
+        </div>
+        <div class="hero">
+          <div class="intro">
+            <p class="eyebrow">Коллекция, вдохновлённая звёздами</p>
+            <h1>Чай <span>предназначенный тебе</span></h1>
+            <button class="primary" data-find>Найти свой чай</button>
+          </div>
+          <button class="hint" data-find>Прокрути, чтобы заглянуть внутрь <span>↓</span></button>
+        </div>
+        <div class="vessel" aria-hidden="true">
+          <div class="rise">
+            <div class="aura"></div>
+            <img class="cup" src="assets/cup.webp" alt="" /><i></i>
+          </div>
+        </div>
+        <div class="surface" aria-hidden="true">
+          <div class="porcelain"></div>
+          <img class="depth" src="assets/depth.svg" alt="" />
+        </div>
+        <div class="flash" aria-hidden="true"></div>
+        <div class="map" inert>
+          <img class="lines" src="assets/web.svg" alt="" />
+          <div class="wheel">
+            <div class="center">
+              <img src="assets/star.svg" alt="" />
+              <p>Arkan Tea  /  Небесная карта</p>
+              <h2>Выбери<br />свой знак</h2>
+              <span>Узнай, какой чай созвучен тебе</span>
+            </div>
+            <div class="orbit" role="group" aria-label="Знаки зодиака"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <main id="product" hidden></main>
+    <dialog id="match" aria-labelledby="match-title"></dialog>
+    <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  </body>
+</html>
