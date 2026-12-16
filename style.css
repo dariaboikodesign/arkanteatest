@@ -183,6 +183,62 @@ header button:hover {
     linear-gradient(#a4889a0c, #9169660a),
     url(assets/sky.webp) center/cover;
 }
+/* Independent, soft-edged pools of light keep the stars and type steady. */
+.sky::before,
+.sky::after,
+.surface::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: -15%;
+}
+.sky::before {
+  background:
+    radial-gradient(ellipse 38% 54% at 20% 42%, #a792f0b8, transparent 98%),
+    radial-gradient(ellipse 32% 50% at 73% 64%, #ff9db388, transparent);
+  animation: violet-drift 16s ease-in-out -3s infinite alternate;
+}
+.sky::after {
+  background:
+    radial-gradient(ellipse 13% 56% at 36% 40%, #fff7d9a6, transparent),
+    radial-gradient(ellipse 24% 42% at 78% 29%, #dceaff9c, transparent),
+    radial-gradient(ellipse 38% 36% at 50% 79%, #ffe6ae94, transparent);
+  animation: peach-drift 12s ease-in-out -6s infinite alternate;
+}
+.surface::after {
+  background:
+    radial-gradient(ellipse 22% 38% at 25% 33%, #ebd7ff70, transparent),
+    radial-gradient(ellipse 28% 32% at 77% 68%, #ffdaa865, transparent);
+  animation: violet-drift 19s ease-in-out -8s infinite alternate;
+}
+@keyframes violet-drift {
+  from {
+    transform: translate(-10%, 7%) rotate(-8deg);
+    opacity: 0.78;
+  }
+  48% {
+    transform: translate(7%, -6%) rotate(5deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate(14%, 5%) rotate(16deg);
+    opacity: 0.64;
+  }
+}
+@keyframes peach-drift {
+  from {
+    transform: translate(13%, 4%) rotate(18deg);
+    opacity: 0.68;
+  }
+  54% {
+    transform: translate(-8%, -4%) rotate(-8deg);
+    opacity: 0.94;
+  }
+  to {
+    transform: translate(-16%, 10%) rotate(-24deg);
+    opacity: 0.55;
+  }
+}
 .sky > img {
   position: absolute;
   left: 10.76%;
@@ -228,7 +284,7 @@ header button:hover {
 }
 .intro {
   position: absolute;
-  top: 13.52%;
+  top: 12.65%;
   width: 100%;
 }
 .eyebrow,
@@ -243,7 +299,7 @@ h1 {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   text-indent: 0.12em;
-  margin-top: calc(var(--unit) * 32);
+  margin-top: calc(var(--unit) * 46);
 }
 h1 span {
   display: block;
@@ -253,10 +309,10 @@ h1 span {
     sans-serif;
   letter-spacing: 0.04em;
   text-indent: 0;
-  margin-top: calc(var(--unit) * -24);
+  margin-top: calc(var(--unit) * -18);
 }
 .intro .primary {
-  margin-top: calc(var(--unit) * 56);
+  margin-top: calc(var(--unit) * 46);
 }
 .hint {
   position: absolute;
@@ -290,7 +346,8 @@ h1 span {
   width: min(73.89svh, 100vw);
   aspect-ratio: 1070/801;
   top: 71.95%;
-  left: calc(50% + 2.29svh);
+  /* The centre of the painted rim is at x = 527 in the 1070px asset. */
+  translate: 0.75% 0;
   will-change: transform;
 }
 .rise,
@@ -893,11 +950,10 @@ article .primary {
     --unit: min(0.0895svh, 0.116vw);
   }
   .vessel {
-    left: 52.6%;
-    width: min(78svh, 112vw);
+    width: min(73svh, 110vw);
   }
   .intro {
-    top: 16%;
+    top: 14%;
   }
   .surface {
     width: max(105vw, 129svh);
@@ -910,7 +966,7 @@ article .primary {
     background-size: 100% 100%;
   }
   .product-layout {
-    gap: 4vw;
+    gap: 3.2vw;
   }
 }
 @media (max-width: 760px) {
@@ -919,40 +975,40 @@ article .primary {
     right: 4.7%;
     top: 18px;
     font-size: clamp(10px, 2.8vw, 14px);
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto 1fr;
   }
   .brand img {
     width: clamp(34px, 9vw, 52px);
   }
   nav {
     justify-content: center;
-    gap: 4vw;
+    gap: 3.2vw;
   }
   .eyebrow,
   .hint {
     font-size: clamp(10px, 2.9vw, 14px);
   }
   .intro {
-    top: 17%;
+    top: clamp(13.5svh, 32svh - 32vw, 18svh);
   }
   h1 {
-    font-size: min(24vw, 14svh);
-    margin-top: 3svh;
+    font-size: min(24vw, 13.4svh);
+    margin-top: 4svh;
   }
   h1 span {
     font-size: min(6vw, 4.1svh);
-    margin-top: -0.45em;
+    margin-top: -0.32em;
   }
   .intro .primary {
-    margin-top: 4.6svh;
+    margin-top: clamp(3.5svh, 8svh - 8vw, 4.6svh);
     min-height: 44px;
   }
   .vessel {
-    width: min(114vw, 79svh);
-    top: 70%;
+    width: min(109vw, 70svh);
+    top: 70.5%;
   }
   .hint {
-    bottom: 4.5%;
+    bottom: clamp(2svh, 11svh - 13vw, 5svh);
   }
   .catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1083,14 +1139,15 @@ article .primary {
   }
   h1 {
     font-size: 14svh;
-    margin-top: 1.8svh;
+    margin-top: 3svh;
   }
   h1 span {
     font-size: 3.6svh;
   }
   .intro .primary {
-    margin-top: 3svh;
-    font-size: 12px;
+    min-height: 0;
+    margin-top: 2.7svh;
+    font-size: min(12px, 3.2svh);
   }
   .eyebrow,
   .hint {
