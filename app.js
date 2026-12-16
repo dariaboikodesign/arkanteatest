@@ -6,7 +6,13 @@ const story = $('#story'),
 const hero = $('.hero'),
   cup = $('.vessel'),
   surface = $('.surface'),
-  flash = $('.flash');
+  star = $('.guiding-star'),
+  rise = $('.rise'),
+  lines = $('.lines'),
+  center = $('.center'),
+  intro = $('.intro'),
+  hint = $('.hint'),
+  findButton = $('.intro .primary');
 const match = $('#match'),
   panel = $('#panel'),
   product = $('#product');
@@ -17,9 +23,13 @@ const phase = (p, a, b) => ease(clamp((p - a) / (b - a)));
 let progress = 0,
   frame,
   scrollRange,
-  width,
   height,
-  startWidth;
+  startWidth,
+  endWidth,
+  starX,
+  starY,
+  wheelSize,
+  lastFrame;
 let active = -1,
   position = 0,
   reveal,
@@ -31,7 +41,9 @@ const buttons = signs.map(([name], i) => {
   button.className = 'sign';
   button.setAttribute('aria-pressed', false);
   button.style.setProperty('--angle', i * 30 + 'deg');
-  button.innerHTML = '<span><b aria-hidden="true">&#' + (9800 + i) + ';&#xfe0e;</b>' + name + '</span>';
+  button.innerHTML = `
+    <i class="hit" aria-hidden="true"></i>
+    <span class="glass"><span class="caption"><b aria-hidden="true">&#${9800 + i};&#xfe0e;</b>${name}</span></span>`;
   button.onclick = () => select(i);
   orbit.append(button);
   return button;
@@ -55,56 +67,80 @@ for (let i = 0; i < 58; i++) {
 
 function measure() {
   if (story.hidden) return;
-  width = scene.clientWidth;
   height = scene.clientHeight;
   startWidth = cup.offsetWidth;
+  wheelSize = $('.wheel').offsetWidth;
+  // Track the bright star in the artwork as the rim opens up.
+  starX = 0.0405 * startWidth;
+  starY = cup.offsetTop - height / 2 - 0.142 * cup.offsetHeight;
+  const ceramic = $('.porcelain');
+  endWidth = Math.max(ceramic.offsetHeight, ceramic.offsetWidth) * 1.24;
   scrollRange = Math.max(1, story.offsetHeight - innerHeight);
   requestRender();
 }
 
-// At the close-up, align the ceramic surface with the projected ellipse of the rim.
-function render() {
+// Position, zoom and tilt share the same reversible scroll timeline.
+function drawCamera(p) {
+  const aim = phase(p, 0.025, 0.56);
+  const turn = phase(p, 0.14, 0.72);
+  const zoom = phase(p, 0.025, 0.75);
+  const scale = Math.pow(endWidth / startWidth, zoom);
+  const pitch = 67 - 64 * turn;
+  rise.style.setProperty('--shine', phase(p, 0.22, 0.42) * (1 - phase(p, 0.47, 0.61)));
+  rise.style.setProperty('--reflection', 25 + 52 * phase(p, 0.18, 0.65) + '%');
+  const foreshortening = 1 / Math.cos((67 * Math.PI) / 180);
+  cup.style.transform = `translate(-50%,-50%) translate(${-starX * aim}px,${-starY * aim}px) scale(${scale})`;
+  rise.style.transform = `rotateX(${pitch}deg) scaleY(${foreshortening}) rotate(${-3 * turn}deg)`;
+
+  hint.style.opacity = 1 - phase(p, 0, 0.085);
+  findButton.style.opacity = 1 - phase(p, 0.015, 0.13);
+  intro.style.transform = `translateY(${-height * 0.21 * phase(p, 0, 0.305)}px)`;
+  hero.style.opacity = 1 - phase(p, 0.05, 0.245);
+  hero.inert = p > 0.12;
+
+  // Keep the sky covered by the first view until the overhead view is opaque.
+  const topView = phase(p, 0.445, 0.72);
+  // Feather the new reflection outwards from the star, without exposing the image edges.
+  const open = phase(p, 0.46, 0.765);
+  surface.style.setProperty('--aperture', open * 143 - 42 + '%');
+  surface.style.transform = `translate(-50%,-50%) scale(${1.035 - 0.035 * phase(p, 0.48, 0.85)})`;
+  surface.style.opacity = topView;
+  cup.style.visibility = p >= 0.765 ? 'hidden' : 'visible';
+
+  // Carry a single point of light from the tea to the title.
+  const settle = phase(p, 0.735, 0.9);
+  star.style.opacity = topView * (1 - phase(p, 0.855, 0.895));
+  star.style.transform = `translate(-50%,-50%) translateY(${-0.165 * wheelSize * settle}px) scale(${1 + 0.85 * (1 - settle)})`;
+  lines.style.opacity = phase(p, 0.585, 0.82);
+  lines.style.transform = `translate(-50%,-50%) scale(${0.7 + 0.3 * phase(p, 0.53, 0.94)})`;
+  map.style.opacity = phase(p, 0.53, 0.68);
+  center.style.visibility = p < 0.735 ? 'hidden' : 'visible';
+  center.style.setProperty('--title-opacity', phase(p, 0.805, 0.915));
+  center.style.setProperty('--star-opacity', phase(p, 0.855, 0.895));
+  map.inert = p < 0.9;
+
+  buttons.forEach((button, i) => {
+    const start = 0.755 + i * 0.012;
+    const appear = phase(p, start, start + 0.112);
+    button.style.scale = 0.87 + 0.13 * appear;
+    button.style.visibility = appear ? 'visible' : 'hidden';
+    button.style.setProperty('--appear', appear);
+    button.inert = appear < 0.55;
+  });
+}
+
+function render(now = performance.now()) {
   frame = null;
   if (story.hidden) return;
   const target = clamp(scrollY / scrollRange);
-  progress += (target - progress) * (reduced.matches ? 1 : 0.155);
+  const elapsed = lastFrame ? Math.max(0, Math.min(48, now - lastFrame)) : 16;
+  lastFrame = now;
+  // Use time rather than frame count so 60 Hz and 120 Hz displays follow the same curve.
+  const smoothing = reduced.matches ? 1 : 1 - Math.exp(-elapsed / 105);
+  progress += (target - progress) * smoothing;
   if (Math.abs(target - progress) < 0.0004) progress = target;
   else requestRender();
-  const p = reduced.matches ? +(progress > 0.4) : progress;
-  const zoom = phase(p, 0, 0.44),
-    turn = phase(p, 0.4, 0.73);
-  const distance = Math.max(height * 1.787, width * 1.155);
-  const scale = 1 + (distance / startWidth - 1) * zoom;
-  // The rim in the first view is inclined by 67° and its centre is 14% above the image centre.
-  const pitch = 67 * (1 - turn);
-  const lift = height * 0.026 * zoom;
-  cup.style.transform = 'translate(-50%,-50%) translateY(-' + lift + 'px) scale(' + scale + ')';
-  $('.rise').style.transform =
-    'rotateX(' +
-    pitch +
-    'deg) scaleY(' +
-    1 / Math.cos((67 * Math.PI) / 180) +
-    ') rotate(' +
-    -3 * turn +
-    'deg)';
-  cup.style.opacity = 1 - phase(p, 0.58, 0.72);
-  hero.style.opacity = 1 - phase(p, 0.32, 0.49);
-  hero.inert = p > 0.32;
-  $('.hint').style.visibility = p > 0.09 ? 'hidden' : 'visible';
-  surface.style.transform = 'translate(-50%,-50%) scale(' + (1 + 0.14 * (1 - turn)) + ')';
-  surface.style.opacity = phase(p, 0.55, 0.7);
-  flash.style.opacity = 0.74 * Math.sin(Math.PI * phase(p, 0.49, 0.73));
-  map.style.opacity = phase(p, 0.61, 0.79);
-  $('.lines').style.transform =
-    'translate(-50%,-50%) scale(' + (0.82 + 0.18 * phase(p, 0.61, 0.94)) + ')';
-  map.inert = p < 0.86;
-  buttons.forEach((button, i) => {
-    const appear = phase(p, 0.72 + i * 0.014, 0.844 + i * 0.014);
-    button.style.scale = 0.67 + 0.33 * appear;
-    button.style.visibility = appear ? 'visible' : 'hidden';
-    if (appear < 1) button.style.opacity = appear;
-    else button.style.removeProperty('opacity');
-  });
+  drawCamera(reduced.matches ? +(progress > 0.4) : progress);
 }
 function requestRender() {
   if (!frame) frame = requestAnimationFrame(render);
@@ -127,7 +163,7 @@ function findTea() {
   }
   const start = performance.now(),
     from = scrollY;
-  const duration = 1800 * (1 - progress);
+  const duration = 2850 * (1 - progress);
   function advance(now) {
     const t = clamp((now - start) / duration);
     scrollTo(0, from + (scrollRange - from) * t);
