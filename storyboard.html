@@ -70,121 +70,13 @@
         position: relative;
         overflow: hidden;
         border-radius: 18px;
-        container-type: size;
-        background:
-          radial-gradient(ellipse at 15% 50%, #a792f05c, transparent 54%),
-          radial-gradient(ellipse at 85% 80%, #ffb6805c, transparent 56%),
-          url(assets/sky.webp) center/cover;
+        background: #e4c7d7;
         cursor: zoom-in;
       }
       .shot img {
-        position: absolute;
-        left: 50%;
-        max-width: none;
-        transform: translate(-50%, -50%);
-      }
-      .shot .bowl {
-        width: 48%;
-        top: 72%;
-        left: 50.4%;
-      }
-      .type {
-        display: block;
-        position: absolute;
-        inset: 10% 0 auto;
-        text-align: center;
-        font: 500 1cqw Manrope;
-        text-transform: uppercase;
-      }
-      .type b {
-        display: block;
-        font: 400 9.5cqw/1 Prata;
-        letter-spacing: 0.12em;
-        text-indent: 0.12em;
-        margin-top: 3cqw;
-      }
-      .type em {
-        display: block;
-        font: 400 2.4cqw/1.25 Manrope;
-        text-transform: none;
-        letter-spacing: 0.04em;
-      }
-      .type small {
-        display: inline-block;
-        font: 400 1.2cqw Manrope;
-        letter-spacing: 0.05em;
-        margin-top: 2.5cqw;
-        padding: 0.8cqw 1.6cqw;
-        border-radius: 1cqw;
-        background: #2b213d;
-        color: #faf4e8;
-      }
-      .lift .type {
-        top: -2%;
-        opacity: 0.43;
-      }
-      .lift .bowl {
-        width: 64%;
-        top: 69%;
-      }
-      .turn .bowl {
-        width: 90%;
-        top: 68%;
-        left: 48%;
-        transform: translate(-50%, -50%) rotate(-1deg) scaleY(1.24);
-      }
-      .rim .bowl {
-        width: 115%;
-        top: 84%;
-        left: 47.4%;
-        transform: translate(-50%, -50%) rotate(-3deg) scaleY(1.82);
-      }
-      .rim::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(ellipse at 52% 52%, #fff4d530, transparent 60%),
-          radial-gradient(ellipse at 80% 84%, #ffebac8c, transparent 18%);
-      }
-      .overhead {
-        background: url(assets/ceramic.webp) center/cover;
-      }
-      .overhead .layer {
         width: 100%;
-        top: 50%;
-      }
-      .overhead .glint {
-        top: 50%;
-        width: 11%;
-        filter: drop-shadow(0 0 1.6cqw #fff5bc);
-      }
-      .overhead .ring {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 56.6%;
-        aspect-ratio: 1;
-        transform: translate(-50%, -50%);
-        container-type: inline-size;
-      }
-      .ring .sign {
-        display: block;
-      }
-      .ring .sign span {
-        font-size: 1.94cqw;
-      }
-      .ring .center {
-        top: 34%;
-        text-align: center;
-        color: var(--milk);
-        font: 400 7.34cqw/1.04 Prata;
-      }
-      .ring .center img {
-        position: static;
-        transform: none;
-        animation: none;
-        margin: 0 auto 4%;
+        height: 100%;
+        object-fit: cover;
       }
       figcaption {
         padding-top: 16px;
@@ -268,7 +160,6 @@
         }
       }
     </style>
-    <script src="collection.js" defer></script>
   </head>
   <body>
     <div class="mast">
@@ -277,96 +168,153 @@
     <div class="heading">
       <h1>От чашки к созвездиям</h1>
       <p>
-        Шесть кадров одного движения. Проценты показывают, какую часть пути прошла камера при прокрутке.
-        Нажми на кадр, чтобы рассмотреть его ближе.
+        Двенадцать кадров из прототипа. Проценты показывают, как далеко прокручена страница. Нажми на
+        кадр, чтобы рассмотреть его ближе.
       </p>
     </div>
     <main>
       <figure>
-        <button class="shot" aria-label="Увеличить первый кадр">
-          <span class="type"
-            >Коллекция, вдохновлённая звёздами<b>Чай</b><em>предназначенный тебе</em
-            ><small>Найти свой чай</small></span
-          >
-          <img class="bowl" src="assets/cup.webp" alt="" />
+        <button class="shot" aria-label="Увеличить кадр «Первый взгляд»">
+          <img src="assets/frames/frame000.webp" alt="" width="1200" height="775" />
         </button>
         <figcaption>
           <div class="label">
             <span>0%</span>
             <h2>Первый взгляд</h2>
           </div>
-          <p>Чашка стоит по центру под кнопкой. Лавандовое свечение медленно перетекает в персиковое.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <button class="shot lift" aria-label="Увеличить второй кадр">
-          <span class="type"
-            >Коллекция, вдохновлённая звёздами<b>Чай</b><em>предназначенный тебе</em></span
-          >
-          <img class="bowl" src="assets/cup.webp" alt="" />
-        </button>
-        <figcaption>
-          <div class="label">
-            <span>15%</span>
-            <h2>Взгляд на звезду</h2>
-          </div>
-          <p>Кнопка растворяется первой. Заголовок уходит вверх, освобождая место для чашки.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <button class="shot turn" aria-label="Увеличить третий кадр">
-          <img class="bowl" src="assets/cup.webp" alt="" />
-        </button>
-        <figcaption>
-          <div class="label">
-            <span>35%</span>
-            <h2>Приближение</h2>
-          </div>
           <p>
-            Камера поднимается над чашкой и одновременно приближается. Видны и светлый ободок, и тень под
-            ним.
+            Над чашкой появляется заголовок. По фону медленно скользят лавандовые и персиковые блики.
           </p>
         </figcaption>
       </figure>
       <figure>
-        <button class="shot rim" aria-label="Увеличить четвёртый кадр">
-          <img class="bowl" src="assets/cup.webp" alt="" />
+        <button class="shot" aria-label="Увеличить кадр «Начало движения»">
+          <img src="assets/frames/frame010.webp" alt="" width="1200" height="775" />
         </button>
         <figcaption>
           <div class="label">
-            <span>55%</span>
+            <span>10%</span>
+            <h2>Начало движения</h2>
+          </div>
+          <p>Подсказка исчезает, кнопка бледнеет. Чашка чуть поднимается навстречу взгляду.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <button class="shot" aria-label="Увеличить кадр «Ближе к чашке»">
+          <img src="assets/frames/frame020.webp" alt="" width="1200" height="775" />
+        </button>
+        <figcaption>
+          <div class="label">
+            <span>20%</span>
+            <h2>Ближе к чашке</h2>
+          </div>
+          <p>Заголовок уходит вверх. Внимание переходит к яркой звезде в чае.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <button class="shot" aria-label="Увеличить кадр «Поворот»">
+          <img src="assets/frames/frame030.webp" alt="" width="1200" height="775" />
+        </button>
+        <figcaption>
+          <div class="label">
+            <span>30%</span>
             <h2>Поворот</h2>
           </div>
-          <p>
-            Овал раскрывается в круг. Тонкий блик скользит по краю, пока ближняя стенка чашки уходит за
-            нижнюю границу кадра.
-          </p>
+          <p>Нижняя часть чашки скрывается за краем экрана. Видно всё больше поверхности чая.</p>
         </figcaption>
       </figure>
       <figure>
-        <button class="shot overhead" aria-label="Увеличить пятый кадр">
-          <img src="assets/depth.svg" class="layer" alt="" />
-          <img src="assets/web.svg" class="layer" alt="" />
-          <img src="assets/star.svg" class="glint" alt="" />
+        <button class="shot" aria-label="Увеличить кадр «Блик на фарфоре»">
+          <img src="assets/frames/frame039.webp" alt="" width="1200" height="775" />
         </button>
         <figcaption>
           <div class="label">
-            <span>75%</span>
+            <span>39%</span>
+            <h2>Блик на фарфоре</h2>
+          </div>
+          <p>По светлому краю бежит отблеск. Звезда приближается к центру экрана.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <button class="shot" aria-label="Увеличить кадр «Над чашкой»">
+          <img src="assets/frames/frame047.webp" alt="" width="1200" height="775" />
+        </button>
+        <figcaption>
+          <div class="label">
+            <span>47%</span>
+            <h2>Над чашкой</h2>
+          </div>
+          <p>Овал становится круглее. Вокруг звезды появляется сиреневое свечение.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <button class="shot" aria-label="Увеличить кадр «В глубине чая»">
+          <img src="assets/frames/frame054.webp" alt="" width="1200" height="775" />
+        </button>
+        <figcaption>
+          <div class="label">
+            <span>54%</span>
+            <h2>В глубине чая</h2>
+          </div>
+          <p>Звезда остаётся на месте, а мягкое сияние расходится от неё к краям чашки.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <button class="shot" aria-label="Увеличить кадр «Вид сверху»">
+          <img src="assets/frames/frame061.webp" alt="" width="1200" height="775" />
+        </button>
+        <figcaption>
+          <div class="label">
+            <span>61%</span>
             <h2>Вид сверху</h2>
           </div>
           <p>
-            Звезда остаётся в центре. Вокруг неё проступают тонкие орбиты. Край чашки всё ещё виден по
-            бокам.
+            За пределами экрана скрывается дно чашки. Вокруг звезды проступают первые точки созвездий.
           </p>
         </figcaption>
       </figure>
       <figure>
-        <button class="shot overhead" aria-label="Увеличить шестой кадр">
-          <img src="assets/depth.svg" class="layer" alt="" />
-          <img src="assets/web.svg" class="layer" alt="" />
-          <span class="ring"
-            ><span class="center"><img src="assets/star.svg" alt="" />Выбери<br />свой знак</span></span
-          >
+        <button class="shot" aria-label="Увеличить кадр «Первые орбиты»">
+          <img src="assets/frames/frame068.webp" alt="" width="1200" height="775" />
+        </button>
+        <figcaption>
+          <div class="label">
+            <span>68%</span>
+            <h2>Первые орбиты</h2>
+          </div>
+          <p>Край чашки обрамляет экран. В чае становятся видны тонкие линии орбит.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <button class="shot" aria-label="Увеличить кадр «Путь звезды»">
+          <img src="assets/frames/frame077.webp" alt="" width="1200" height="775" />
+        </button>
+        <figcaption>
+          <div class="label">
+            <span>77%</span>
+            <h2>Путь звезды</h2>
+          </div>
+          <p>Звезда поднимается, освобождая место для заголовка. На круге появляется первый знак.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <button class="shot" aria-label="Увеличить кадр «Знаки по кругу»">
+          <img src="assets/frames/frame087.webp" alt="" width="1200" height="775" />
+        </button>
+        <figcaption>
+          <div class="label">
+            <span>87%</span>
+            <h2>Знаки по кругу</h2>
+          </div>
+          <p>
+            Плашки загораются одна за другой по часовой стрелке. В центре появляется приглашение выбрать
+            знак.
+          </p>
+        </figcaption>
+      </figure>
+      <figure>
+        <button class="shot" aria-label="Увеличить кадр «Небесная карта»">
+          <img src="assets/frames/frame100.webp" alt="" width="1200" height="775" />
         </button>
         <figcaption>
           <div class="label">
@@ -374,29 +322,21 @@
             <h2>Небесная карта</h2>
           </div>
           <p>
-            Камера плавно останавливается. Звезда поднимается над заголовком, а по часовой стрелке
-            загораются двенадцать знаков.
+            Все двенадцать знаков на месте. Выбранный знак повернётся наверх, под ним откроется карточка
+            с двумя сортами чая.
           </p>
         </figcaption>
       </figure>
     </main>
     <footer>
-      По кнопке «Найти свой чай» весь путь займёт около 3 секунд. При ручной прокрутке можно будет
-      остановиться на любом кадре и так же плавно вернуться назад.
+      Кнопка «Найти свой чай» запускает весь переход. Он занимает около трёх с половиной секунд. При
+      ручной прокрутке можно остановиться в любой точке и плавно вернуться назад.
     </footer>
     <dialog aria-label="Кадр крупным планом">
       <button class="close" aria-label="Закрыть"><img src="assets/close.svg" alt="" /></button>
     </dialog>
     <script>
       addEventListener('DOMContentLoaded', () => {
-        const ring = document.querySelector('.ring');
-        signs.forEach(([name], i) => {
-          const tile = document.createElement('span');
-          tile.className = 'sign';
-          tile.style.setProperty('--angle', i * 30 + 'deg');
-          tile.innerHTML = '<span><b>&#' + (9800 + i) + ';&#xfe0e;</b>' + name + '</span>';
-          ring.append(tile);
-        });
         const viewer = document.querySelector('dialog');
         for (const shot of document.querySelectorAll('.shot')) {
           shot.onclick = () => {

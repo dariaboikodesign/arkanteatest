@@ -79,13 +79,55 @@ function measure() {
   requestRender();
 }
 
-// Position, zoom and tilt share the same reversible scroll timeline.
+// Scroll fraction, logarithmic zoom, tilt in degrees, and tracking of the star.
+// After the rim fills the viewport, the remaining motion belongs to the sky.
+const cameraKeys = [
+  [0, 0, 67, 0],
+  [0.1, 0.025, 66.6, 0.053],
+  [0.2, 0.132, 62, 0.242],
+  [0.3, 0.303, 53, 0.525],
+  [0.39, 0.483, 41, 0.78],
+  [0.47, 0.65, 29, 0.934],
+  [0.54, 0.783, 19, 0.993],
+  [0.61, 0.893, 11, 1],
+  [0.68, 0.965, 5, 1],
+  [0.77, 1, 0, 1],
+];
+
+// Shared slopes keep velocity continuous across frames, even when scrolling backwards.
+function cameraTrack(column) {
+  const slopes = cameraKeys.map(([p], i, keys) => {
+    if (!i || i === keys.length - 1) return 0;
+    const left = keys[i - 1],
+      right = keys[i + 1];
+    const a = (keys[i][column] - left[column]) / (p - left[0]);
+    const b = (right[column] - keys[i][column]) / (right[0] - p);
+    return a * b > 0 ? (2 * a * b) / (a + b) : 0;
+  });
+  return (p) => {
+    const i = cameraKeys.findIndex(([end]) => end > p);
+    if (i < 0) return cameraKeys.at(-1)[column];
+    if (i === 0) return cameraKeys[0][column];
+    const start = cameraKeys[i - 1],
+      end = cameraKeys[i];
+    const span = end[0] - start[0],
+      t = (p - start[0]) / span;
+    return (
+      start[column] +
+      (end[column] - start[column]) * ease(t) +
+      span * t * (1 - t) * ((1 - t) * slopes[i - 1] - t * slopes[i])
+    );
+  };
+}
+const zoomAt = cameraTrack(1),
+  tiltAt = cameraTrack(2),
+  aimAt = cameraTrack(3);
+
 function drawCamera(p) {
-  const aim = phase(p, 0.025, 0.56);
-  const turn = phase(p, 0.14, 0.72);
-  const zoom = phase(p, 0.025, 0.75);
-  const scale = Math.pow(endWidth / startWidth, zoom);
-  const pitch = 67 - 64 * turn;
+  const aim = aimAt(p),
+    pitch = tiltAt(p);
+  const turn = 1 - pitch / 67;
+  const scale = Math.pow(endWidth / startWidth, zoomAt(p));
   rise.style.setProperty('--shine', phase(p, 0.22, 0.42) * (1 - phase(p, 0.47, 0.61)));
   rise.style.setProperty('--reflection', 25 + 52 * phase(p, 0.18, 0.65) + '%');
   const foreshortening = 1 / Math.cos((67 * Math.PI) / 180);
@@ -99,19 +141,20 @@ function drawCamera(p) {
   hero.inert = p > 0.12;
 
   // Keep the sky covered by the first view until the overhead view is opaque.
-  const topView = phase(p, 0.445, 0.72);
+  const topView = phase(p, 0.35, 0.65);
   // Feather the new reflection outwards from the star, without exposing the image edges.
-  const open = phase(p, 0.46, 0.765);
-  surface.style.setProperty('--aperture', open * 143 - 42 + '%');
-  surface.style.transform = `translate(-50%,-50%) scale(${1.035 - 0.035 * phase(p, 0.48, 0.85)})`;
+  const open = phase(p, 0.37, 0.77);
+  surface.style.maskImage = open === 1 ? 'none' : '';
+  surface.style.setProperty('--aperture', open * 158 - 57 + '%');
+  surface.style.transform = `translate(-50%,-50%) scale(${1.045 - 0.045 * phase(p, 0.45, 0.84)})`;
   surface.style.opacity = topView;
-  cup.style.visibility = p >= 0.765 ? 'hidden' : 'visible';
+  cup.style.visibility = p >= 0.77 ? 'hidden' : 'visible';
 
   // Carry a single point of light from the tea to the title.
-  const settle = phase(p, 0.735, 0.9);
-  star.style.opacity = topView * (1 - phase(p, 0.855, 0.895));
-  star.style.transform = `translate(-50%,-50%) translateY(${-0.165 * wheelSize * settle}px) scale(${1 + 0.85 * (1 - settle)})`;
-  lines.style.opacity = phase(p, 0.585, 0.82);
+  const settle = phase(p, 0.68, 0.89);
+  star.style.opacity = phase(p, 0.415, 0.59) * (1 - phase(p, 0.855, 0.895));
+  star.style.transform = `translate(-50%,-50%) translate(${starX * (1 - aim)}px,${starY * (1 - aim) - 0.165 * wheelSize * settle}px) scale(${1 + 0.85 * (1 - settle) + 0.8 * (1 - phase(p, 0.5, 0.69))})`;
+  lines.style.opacity = phase(p, 0.55, 0.81);
   lines.style.transform = `translate(-50%,-50%) scale(${0.7 + 0.3 * phase(p, 0.53, 0.94)})`;
   map.style.opacity = phase(p, 0.53, 0.68);
   center.style.visibility = p < 0.735 ? 'hidden' : 'visible';
@@ -120,8 +163,9 @@ function drawCamera(p) {
   map.inert = p < 0.9;
 
   buttons.forEach((button, i) => {
-    const start = 0.755 + i * 0.012;
-    const appear = phase(p, start, start + 0.112);
+    const start = 0.734 + i * 0.013;
+    const appear = phase(p, start, start + 0.123);
+    if (button.style.getPropertyValue('--appear') === String(appear)) return;
     button.style.scale = 0.87 + 0.13 * appear;
     button.style.visibility = appear ? 'visible' : 'hidden';
     button.style.setProperty('--appear', appear);
@@ -163,10 +207,14 @@ function findTea() {
   }
   const start = performance.now(),
     from = scrollY;
-  const duration = 2850 * (1 - progress);
+  const duration = 3300 * (1 - progress);
+  // Short ramps ease into the move and let the last signs settle.
+  const ramp = 0.12;
+  const edge = (t) => (t * t) / (2 * ramp * (1 - ramp));
   function advance(now) {
     const t = clamp((now - start) / duration);
-    scrollTo(0, from + (scrollRange - from) * t);
+    const travel = t < ramp ? edge(t) : t > 1 - ramp ? 1 - edge(1 - t) : (t - ramp / 2) / (1 - ramp);
+    scrollTo(0, from + (scrollRange - from) * travel);
     if (t < 1) journey = requestAnimationFrame(advance);
   }
   journey = requestAnimationFrame(advance);
@@ -188,6 +236,7 @@ const arrow = (id, label) =>
 function select(i, instant = false) {
   if (progress < 0.995) findTea();
   clearTimeout(reveal);
+  packages.stop();
   if (match.open) match.close();
   // Take the shorter arc, keeping all twelve labels upright.
   position += ((((i - position) % 12) + 18) % 12) - 6;
@@ -206,33 +255,38 @@ function select(i, instant = false) {
       <div class="choices">${options
         .map(
           (id) => `
-        <button data-tea="${id}" aria-pressed="${id === selected}">
-          <strong>${teas[id].name}</strong><span>${teas[id].note}</span>
-        </button>`,
+        <a href="#tea/${id}" data-tea="${id}">
+          <canvas class="tin" width="380" height="340" aria-hidden="true" data-print="${id}"></canvas>
+          <strong>${teas[id].name}</strong>
+          <span>${teas[id].note}</span>
+          <img src="assets/forward.svg" alt="">
+        </a>`,
         )
         .join('')}
       </div>
-      <button class="primary">Заказать чай</button>
     </div>`;
-  match.querySelectorAll('[data-tea]').forEach(
-    (btn) =>
-      (btn.onclick = () => {
-        selected = btn.dataset.tea;
-        match.querySelectorAll('[data-tea]').forEach((b) => b.setAttribute('aria-pressed', btn === b));
-      }),
-  );
-  $('#match .primary').onclick = () => openProduct(selected);
+  for (const link of match.querySelectorAll('[data-tea]')) {
+    link.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selected = link.dataset.tea;
+      openProduct(selected);
+    };
+  }
   reveal = setTimeout(
     () => {
       match.show();
+      packages.show(match);
       match.scrollTop = 0;
-      $('#match .close').focus({ preventScroll: true });
+      const focus = instant ? match.querySelector('[data-tea="' + selected + '"]') : $('#match .close');
+      focus.focus({ preventScroll: true });
     },
     instant || reduced.matches ? 0 : 425,
   );
 }
 function clearSelection() {
   clearTimeout(reveal);
+  packages.stop();
   match.close();
   if (history.state?.sign >= 0) history.replaceState({ map: true, sign: -1 }, '', location.href);
   map.classList.remove('chosen');
@@ -439,6 +493,7 @@ function route() {
   cancelJourney();
   panel.close();
   clearTimeout(reveal);
+  packages.stop();
   match.close();
   const id = location.hash.slice(5);
   const isProduct = location.hash.startsWith('#tea/') && Object.hasOwn(teas, id);
