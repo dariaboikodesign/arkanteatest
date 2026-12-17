@@ -278,7 +278,9 @@ function select(i, instant = false) {
       match.show();
       packages.show(match);
       match.scrollTop = 0;
-      const focus = instant ? match.querySelector('[data-tea="' + selected + '"]') : $('#match .close');
+      const focus = instant && history.state?.choice
+        ? match.querySelector('[data-tea="' + selected + '"]')
+        : $('#match .close');
       focus.focus({ preventScroll: true });
     },
     instant || reduced.matches ? 0 : 425,
@@ -520,6 +522,17 @@ $('.brand').onclick = (e) => {
   e.preventDefault();
   goHome(false);
 };
+// Open a shared sign with the same history state as a return from a tea page.
+const entry = new URL(location.href);
+const signNames = [
+  'aries', 'taurus', 'gemini', 'cancer', 'leo', 'virgo',
+  'libra', 'scorpio', 'sagittarius', 'capricorn', 'aquarius', 'pisces',
+];
+const entrySign = signNames.indexOf(entry.searchParams.get('sign'));
+if (entrySign >= 0 && !entry.hash) {
+  entry.searchParams.delete('sign');
+  history.replaceState({ map: true, sign: entrySign }, '', entry);
+}
 addEventListener('popstate', route);
 route();
 setTimeout(() => document.body.classList.add('visited'), 2200);
